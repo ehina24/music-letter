@@ -13,10 +13,36 @@ import charaMike from '../assets/character/chara_mike.png';
 import charaNotes from '../assets/character/chara_notes.png';
 import charaSpeaker from '../assets/character/chara_speaker.png';
 
-function MyProfile(){
+type MyProfileProps = {
+    isPreview?: boolean;
+    nickname?: string;
+    age?: string;
+    gender?: string;
+    favoriteArtists?: string[];
+    introduction?: string;
+    selectedGenres?: string[];
+};
+
+function MyProfile({
+    isPreview = false,
+    nickname = 'うさぎもち',
+    age = '20',
+    gender = 'woman',
+    favoriteArtists = ['アーティスト1', 'アーティスト2'],
+        introduction = 'ここに自己紹介文が入ります',
+        selectedGenres = ['J-POP', 'EDM', 'INDIE']
+}:MyProfileProps){
     const [isPublic,setIsPublic] = useState(false);
+    // 性別表示の変換（woman / man / noChoose）
+        const genderLabel = gender === 'woman' ? '女' : gender === 'man' ? '男' : '';
+        const ageGenderText = [age, genderLabel].filter(Boolean).join('/');
+
+        // 選択されたジャンルがあればスラッシュ区切りで結合
+        const genreText = selectedGenres.length > 0
+            ? selectedGenres.join(' / ')
+            : 'J-POP / EDM / INDIE';
     return(
-        <div className="myProfile">
+        <div className={`myProfile ${isPreview ? 'previewMode' : ''}`}>
             <div className='myInformation'>
                 <img src={charaHeadphone} alt="ヘッドホンのキャラクター" className='charaHeadphone'/>
                 <div className='profileActions'>
@@ -25,22 +51,24 @@ function MyProfile(){
                             onClick={() => setIsPublic(!isPublic)}
                             aria-label='自動マッチング設定'
                             aria-pressed={isPublic}>
-                        <span className='toggleCircle'></span></button>
+                        <span className='toggleCircle'></span>
+                    </button>
                     <button type='button' className='editBtn'><img src={editIcon} alt="編集アイコン" /></button>
                 </div>
                 <img src={myIcon} alt="マイアイコン" className='myIcon'/>
                 <div className='profileText'>
-                    <p className='profileName'>うさぎもち 20/女</p>
-                    <p className='profileGenre'>J-POP/EDM/INDIE</p>
+                    <p className='profileName'>{nickname || 'うさぎもち'} {ageGenderText}</p>
+                    <p className='profileGenre'>{genreText}</p>
                 </div>
-                <p className='introduction'>ここに自己紹介文が入ります</p>
+                <p className='introduction'>{introduction || 'ここに自己紹介文が入ります'}</p>
             </div>
             <div className='favoriteArtists'>
                 <img src={charaNotes} alt="音符のキャラクター" className='charaNotes' />
                 <h2><span className='vivid'>F</span>avorite <span className='vivid'>A</span>rtists</h2>
                 <div className='artistList'>
-                    <p>アーティスト1</p>
-                    <p>アーティスト2</p>
+                    {favoriteArtists.map((artist,index) =>(
+                        artist && <p key={index}>{artist}</p>
+                    ))}
                 </div>
             </div>
             <div className='playlist'>
@@ -73,13 +101,15 @@ function MyProfile(){
                 </div>
             </div>
 
-            <nav className='btnNav'>
-                <button type='button'><img src={diaryIcon} alt="日記アイコン" /></button>
-                <button type='button'><img src={homeIcon} alt="ホームアイコン" /></button>
-                <button type='button'><img src={mypageIcon} alt="マイページアイコン" /></button>
-            </nav>
+            {!isPreview && (
+                <nav className='btnNav'>
+                    <button type='button'><img src={diaryIcon} alt="日記アイコン" /></button>
+                    <button type='button'><img src={homeIcon} alt="ホームアイコン" /></button>
+                    <button type='button'><img src={mypageIcon} alt="マイページアイコン" /></button>
+                </nav>
+            )}
         </div>
-    )
+    );
 }
 
 export default MyProfile

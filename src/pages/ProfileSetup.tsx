@@ -1,8 +1,11 @@
 import { useState } from 'react';
 import '../css/ProfileSetup.css'
+import MyProfile from './MyProfile';
 
 //画像指定
 import guideCharacter from '../assets/guide_character.png';
+import charaHeadphoneLarge from '../assets/character/chara_headphone_large.png';
+import charaSpeakerLarge from '../assets/character/chara_speaker_large.png';
 import jpopFront from '../assets/genre/jpopFront.png';
 import jpopBack from '../assets/genre/jpopBack.png';
 import citypopFront from '../assets/genre/citypopFront.png';
@@ -30,8 +33,16 @@ import indieBack from '../assets/genre/indieBack.png';
 import cdImage from '../assets/cd.png';
 
 function ProfileSetup(){
+    //画面切り替え
     const [step,setStep] = useState(1);
+    //基本情報
+    const [nickname,setNickname] = useState('');
+    const [age,setAge] = useState('');
     const [gender,setGender] = useState('');
+    //好きなアーティスト・自己紹介
+    const [favoriteArtists,setFavoriteArtists] = useState(['','']);
+    const [introduction,setIntroduction] = useState('');
+    //好きなジャンル
     const [selectedGenres,setSelectedGenres] = useState<string[]>([]);
     //ジャンル一覧
     const genres = [
@@ -53,7 +64,13 @@ function ProfileSetup(){
         setSelectedGenres(current =>
             current.includes(genre) ? current.filter(item => item !== genre) : [...current,genre]
         );
-    }
+    };
+    //アーティスト入力の変更
+    const updateArtist = (index:number,value:string) => {
+        setFavoriteArtists(current => 
+            current.map((artist,i) => i === index ? value :artist)
+        );
+    };
 
     //好きなアーティスト・自己紹介入力画面
     if(step === 2){
@@ -64,19 +81,25 @@ function ProfileSetup(){
 
                 <div className='setupForm'>
                     <label>
-                        <input type="text" placeholder='好きなアーティスト' />
+                        <input type="text" placeholder='好きなアーティスト'
+                                value={favoriteArtists[0]}
+                                onChange={(e) => updateArtist(0,e.target.value)}/>
                     </label>
                     <label>
-                        <input type="text" placeholder='好きなアーティスト'/>
+                        <input type="text" placeholder='好きなアーティスト'
+                                value={favoriteArtists[1]}
+                                onChange={(e) => updateArtist(1,e.target.value)}/>
                     </label>
                     <label className='selfIntroduction'>
-                        <textarea placeholder='自己紹介' />
+                        <textarea placeholder='自己紹介'
+                                value={introduction}
+                                onChange={(e) => setIntroduction(e.target.value)}/>
                     </label>
                 </div>
                 <button type='button' className='nextBtn' onClick={() => setStep(3)}>次へ</button>
                 <button type='button' className='backBtn' onClick={() => setStep(1)}>戻る</button>
             </div>
-        )
+        );
     }
 
     //好きなジャンル選択画面
@@ -100,8 +123,47 @@ function ProfileSetup(){
                     ))}
                 </div>
                 <div className='btnWrap'>
-                    <button type='button' className='nextBtn genreNextBtn'>次へ</button>
+                    <button type='button' className='nextBtn genreNextBtn' onClick={() => setStep(4)}>次へ</button>
                     <button type='button' className='backBtn'onClick={() => setStep(2)}>戻る</button>
+                </div>
+            </div>
+        );
+    }
+
+    //プロフィール完成画面
+    if(step === 4){
+        const selectedGenreNames = genres
+            .filter(genre => selectedGenres.includes(genre.id))
+            .map(genre => genre.name);
+        const filledArtists = favoriteArtists.filter(artist =>artist.trim() !== '')
+        return(
+            <div className='profileSetup completeProfile'>
+                <h1>プロフィールが完成しました！</h1>
+
+                <div className='profilePreviewWrap'>
+                    <div className='profilePreviewScale'>
+                        <MyProfile
+                            isPreview={true}
+                            nickname={nickname}
+                            age={age}
+                            gender={gender}
+                            favoriteArtists={filledArtists.length > 0 ? filledArtists : ['アーティスト1', 'アーティスト2']}
+                            introduction={introduction}
+                            selectedGenres={selectedGenreNames}
+                        />
+                    </div>
+                </div>
+
+                <div className='completeCharacters'>
+                    <img src={charaHeadphoneLarge} alt="ヘッドホンのキャラクター"
+                            className='previewCharaHeadphone'/>
+                    <img src={charaSpeakerLarge} alt="スピーカーのキャラクター"
+                            className='previewCharaSpeaker'/>
+                </div>
+
+                <div className='btnWrap'>
+                    <button type='button' className='nextBtn genreNextBtn'>始める</button>
+                    <button type='button' className='backBtn'onClick={() => setStep(3)}>戻る</button>
                 </div>
             </div>
         )
@@ -115,19 +177,26 @@ function ProfileSetup(){
 
             <div className='setupForm'>
                 <label>
-                    <input type="text" placeholder='ニックネーム' />
+                    <input type="text" placeholder='ニックネーム'
+                            value={nickname}
+                            onChange={(e) => setNickname(e.target.value)}/>
                 </label>
                 <label>
-                    <input type="number" placeholder='年齢' />
+                    <input type="number" placeholder='年齢'
+                            value={age}
+                            onChange={(e) => setAge(e.target.value)}/>
                 </label>
                 <div className='gender'>
-                    <button className={gender === 'woman' ? 'selected woman' : ''} onClick={() => setGender('woman')}>
+                    <button className={gender === 'woman' ? 'selected woman' : ''}
+                            onClick={() => setGender('woman')}>
                         女性
                     </button>
-                    <button className={gender === 'man' ? 'selected man' : ''} onClick={() => setGender('man')}>
+                    <button className={gender === 'man' ? 'selected man' : ''}
+                            onClick={() => setGender('man')}>
                         男性
                     </button>
-                    <button className={gender === 'noChoose' ? 'selected noChoose' : ''} onClick={() => setGender('noChoose')}>
+                    <button className={gender === 'noChoose' ? 'selected noChoose' : ''}
+                            onClick={() => setGender('noChoose')}>
                         選ばない
                     </button>
                 </div>
@@ -135,7 +204,7 @@ function ProfileSetup(){
             </div>
 
         </div>
-    )
+    );
 }
 
 export default ProfileSetup

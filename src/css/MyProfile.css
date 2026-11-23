@@ -7,6 +7,7 @@
     padding-bottom: 24px;
     color: #fdfdfd;
     box-sizing: border-box;
+    border-radius: 20px 20px 0 0;
 }
 /* 自分の情報掲載部分 */
 .myInformation{
@@ -100,6 +101,7 @@
 }
 /* 好きなアーティスト部分 */
 .favoriteArtists{
+    position: relative;
     background-color: #0058C7;
     width: 369px;
     height: auto;
@@ -135,9 +137,20 @@
     box-sizing: border-box;
     padding: 8px 16px 16px 16px;
 }
+.playlistHeading{
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin: 0;
+    margin-right: auto;
+    gap: 0;
+}
 .playlist h2{
     font-size: 24px;
     color: #F1E6FF;
+    margin: 0;
+    text-align: left;
+    width: auto;
 }
 .purple{
     color: #CBA0FF;
@@ -166,6 +179,7 @@
 }
 /* カードコレクション部分 */
 .cardCollection{
+    position: relative;
     background-color: #0058C7;
     width: 369px;
     height: auto;
@@ -242,24 +256,25 @@
     height: auto;
     pointer-events: none;
     z-index: 2;
-    top: 200px;
+    top: 4px;
     right: 8px;
     width: 120px;
-}
-.playlistHeading{
-    display: flex;
 }
 .charaMike{
     width: 56px;
     height: auto;
+    margin-left: -14px;
+    margin-right: -18px;
+    margin-top: -6px;
     pointer-events: none;
+    flex-shrink: 0;
 }
 .charaSpeaker{
     position: absolute;
     height: auto;
     pointer-events: none;
     z-index: 2;
-    top: 540px;
-    right: 40px;
+    top: 8px;
+    right: 24px;
     width: 64px;
 }

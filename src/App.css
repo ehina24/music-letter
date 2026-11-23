@@ -8,3 +8,13 @@
     min-height: 100vh;
     margin: 0 auto;
 }
+.pageTransition {
+    opacity: 1;
+    transition: opacity 0.4s ease;
+}
+.pageTransition.hide {
+    opacity: 0;
+}
+.pageTransition.show {
+    opacity: 1;
+}
