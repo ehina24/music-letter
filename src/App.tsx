@@ -3,6 +3,7 @@ import { useEffect,useState } from 'react';
 import ProfileSetup from "./pages/ProfileSetup";
 import SplashScreen from './pages/SplashScreen';
 import MyProfile from './pages/MyProfile';
+import Request from './pages/ Request';
 
 import './App.css';
 
@@ -30,8 +31,11 @@ function App(){
     <div className="app">
       <div className={`pageTransition ${isVisible ? 'show' : 'hide'}`}>
         {currentPage === 'splash' && <SplashScreen />}
-        {currentPage === 'profileSetup' && <ProfileSetup />}
+        {currentPage === 'profileSetup' && (
+          <ProfileSetup onStart={() => setCurrentPage('request')} />
+        )}
         {currentPage === 'myProfile' && <MyProfile />}
+        {currentPage === 'request' && <Request />}
       </div>
     </div>
   )

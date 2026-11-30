@@ -2,6 +2,7 @@ import { useState } from 'react';
 import '../css/ProfileSetup.css'
 import MyProfile from './MyProfile';
 
+
 //画像指定
 import guideCharacter from '../assets/guide_character.png';
 import charaHeadphoneLarge from '../assets/character/chara_headphone_large.png';
@@ -32,7 +33,11 @@ import indieFront from '../assets/genre/indieFront.png';
 import indieBack from '../assets/genre/indieBack.png';
 import cdImage from '../assets/cd.png';
 
-function ProfileSetup(){
+type ProfileSetupProps = {
+    onStart: () => void;
+};
+
+function ProfileSetup({onStart}: ProfileSetupProps){
     //画面切り替え
     const [step,setStep] = useState(1);
     //基本情報
@@ -162,7 +167,7 @@ function ProfileSetup(){
                 </div>
 
                 <div className='btnWrap'>
-                    <button type='button' className='nextBtn genreNextBtn'>始める</button>
+                    <button type='button' className='nextBtn genreNextBtn' onClick={onStart}>始める</button>
                     <button type='button' className='backBtn'onClick={() => setStep(3)}>戻る</button>
                 </div>
             </div>
