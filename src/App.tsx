@@ -3,7 +3,8 @@ import { useEffect,useState } from 'react';
 import ProfileSetup from "./pages/ProfileSetup";
 import SplashScreen from './pages/SplashScreen';
 import MyProfile from './pages/MyProfile';
-import Request from './pages/ Request';
+import Request from './pages/Request';
+import Home from './pages/Home';
 
 import './App.css';
 
@@ -35,7 +36,12 @@ function App(){
           <ProfileSetup onStart={() => setCurrentPage('request')} />
         )}
         {currentPage === 'myProfile' && <MyProfile />}
-        {currentPage === 'request' && <Request />}
+        {currentPage === 'request' && (
+          <Request
+            onRequestSent={() => setCurrentPage("home")}
+          />
+        )}
+        {currentPage === 'home' && <Home />}
       </div>
     </div>
   )

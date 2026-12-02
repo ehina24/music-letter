@@ -1,4 +1,5 @@
 /* Request.css */
+/* 全体 */
 .request{
     width: 100%;
     min-height: 100vh;
@@ -8,6 +9,7 @@
     overflow-x: hidden;
     padding: 24px 16px;
 }
+/* ヘッダー部分 */
 .requestHeader{
     width: 100%;
     display: flex;
@@ -31,6 +33,7 @@
     height: 100%;
     object-fit: contain;
 }
+/* リスト部分 */
 .requestList{
     width: 100%;
 }
@@ -100,3 +103,111 @@
     height: 100%;
     object-fit: contain;
 }
+
+/* 送信を押した時のモーダル部分 */
+.requestModalOverlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px 16px;
+    box-sizing: border-box;
+    z-index: 100;
+}
+.requestModal {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    background-color: #FDFDFD;
+    border-radius: 30px;
+    overflow: hidden;
+    color: #171717;
+}
+.requestModalClose {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    width: 40px;
+    height: 40px;
+    font-size: 42px;
+    line-height: 1;
+    font-weight: 700;
+    color: #666;
+    background: transparent;
+    border: none;
+    z-index: 2;
+}
+.requestModalContent {
+    padding: 58px 28px 22px;
+}
+.requestModalProfile {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+.requestModalAvatar {
+    width: 94px;
+    height: 94px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background-color: #7D9FF5;
+}
+.requestModalUserInfoWrap {
+    min-width: 0;
+    flex: 1;
+}
+.requestModalUserInfo{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+.requestModalUser{
+    font-size: 17px;
+    margin: 0;
+}
+.requestModalDetails {
+    font-size: 17px;
+    margin: 0;
+}
+.requestModal .requestGenreList {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+}
+.requestModal .requestGenre {
+    min-width: 0;
+    height: 32px;
+    padding: 0 20px;
+    font-size: 16px;
+    color: #FDFDFD;
+}
+.requestModalIntroduction {
+    margin: 20px 0 0;
+    font-size: 16px;
+    font-weight: 505;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+.requestModalFooter {
+    width: 100%;
+    padding: 30px 28px;
+    box-sizing: border-box;
+    background-color: #D9D9D9;
+}
+.requestModalSend {
+    display: block;
+    width: 100%;
+    min-height: 64px;
+    border: none;
+    border-radius: 100px;
+    background-color: #FF2F5F;
+    color: #FDFDFD;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
