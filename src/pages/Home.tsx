@@ -1,6 +1,6 @@
-import { useRef, useState, useEffect, use } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import '../css/Home.css';
-import { requestUsers, type RequestUser } from '../data/requestUsers';
+import { requestUsers } from '../data/requestUsers';
 
 
 import earphonesIcon from '../assets/earphones_icon.png';
