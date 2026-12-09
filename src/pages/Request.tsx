@@ -19,7 +19,10 @@ function Request({onRequestSent}:RequestProps){
     return(
         <div className="request">
             <header className="requestHeader">
-                <h1>Request</h1>
+                <div className="requestHeaderTitle">
+                    <h1>Request</h1>
+                    <p>リクエスト</p>
+                </div>
                 <button type="button" className="requestSearchBtn"
                         onClick={() => {setSearchOpen(!searchOpen);setSearchText('');}}>
                     <img src={searchIcon} alt="検索アイコン" />

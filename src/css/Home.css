@@ -2,35 +2,51 @@
 .home{
     width: 100%;
     min-height: 100vh;
-    padding: 30px 20px;
+    padding: 30px 20px 120px;
     box-sizing: border-box;
 }
 .homeSection{
-    margin-bottom: 32px;
+    width: 100%;
+    margin-bottom: 16px;
 }
 .homeSectionTitle{
     display: flex;
     align-items: center;
     gap: 12px;
-    margin-bottom: 20px;
+    margin-bottom: 10px;
 }
-.homeSectionTitle img{
+.homeSectionTitle > img,
+.sectionTitleLeft > img,
+.titleIconBadge > img{
     width: 20px;
     height: 20px;
     object-fit: contain;
-}
-.homeSectionTitle h2{
-    margin: 0;
-    font-size: 20px;
-    font-weight: 505;
-}
-.playlistTitle{
-    justify-content: space-between;
+    flex-shrink: 0;
 }
 .sectionTitleLeft{
     display: flex;
     align-items: center;
     gap: 12px;
+}
+.sectionTitleText{
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.sectionTitleText h2{
+    margin: 0;
+    font-size: 20px;
+    font-weight: 505;
+    line-height: 1.3;
+}
+.sectionTitleText p{
+    margin: 0;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+.playlistTitle{
+    justify-content: space-between;
 }
 .searchBtn{
     width: 32px;
@@ -41,6 +57,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
 }
 .searchBtn img{
     width: 20px;
@@ -56,22 +73,8 @@
     overflow-x: auto;
     overflow-y: hidden;
     padding: 10px 5px 20px;
-}
-.playlistScrollTrack{
-    width: 100%;
-    height: 5px;
-    background-color: #A5A5A5;
-    border-radius: 100px;
-    position: relative;
-    margin-top: 0;
-}
-.playlistScrollThumb{
-    height: 5px;
-    background-color: #0071FF;
-    border-radius: 100px;
-    position: absolute;
-    top: 0;
-    transition: left 0.05s linear;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
 }
 .playlistFolder{
     position: relative;
@@ -96,28 +99,59 @@
     bottom: 0;
     z-index: 2;
 }
+.playlistScrollTrack{
+    position: relative;
+    width: 100%;
+    height: 5px;
+    background-color: #A5A5A5;
+    border-radius: 100px;
+}
+.playlistScrollThumb{
+    position: absolute;
+    top: 0;
+    height: 5px;
+    background-color: #0071FF;
+    border-radius: 100%;
+    transition: left 0.05s linear;
+}
+/* .playlistScrollThumb::after {
+    content: "";
+    position: absolute;
+    right: -5px;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    border: 3px solid #0071FF;
+    border-radius: 50%;
+    background-color: #FDFDFD;
+    transform: translateY(-50%);
+    box-sizing: content-box;
+} */
 /* リクエストレター部分 */
 .titleIconBadge{
     position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
 }
 .badgeCount{
     position: absolute;
-    top: -16px;
+    top: -12px;
     right: -12px;
     min-width: 20px;
     height: 20px;
     padding: 0 5px;
-    border-radius: 100%;
+    border-radius: 100px;
     background-color: #0071FF;
     color: #FFF;
-    font-size: 12px;
+    font-size: 10px;
     font-weight: 505;
     text-align: center;
 }
 .requestLetterBox{
+    position: relative;
+    width: 100%;
     background-color: #f2f2f4;
     border-radius: 18px;
     padding: 14px;
@@ -130,8 +164,30 @@
     max-height: 180px;
     overflow-y: auto;
     padding-right: 10px;
+    scrollbar-width: none;
+}
+.requestLetterList::-webkit-scrollbar{
+    display: none;
+}
+.requestScrollTrack{
+    position: absolute;
+    top: 14px;
+    right: 10px;
+    width: 5px;
+    height: calc(100% - 28px);
+    background-color: transparent;
+}
+.requestScrollThumb{
+    position: absolute;
+    left: 0;
+    width: 5px;
+    background-color: #a5a5a5;
+    border-radius: 100px;
+    transition: top 0.1s linear;
 }
 .requestLetterCard{
+    width: 100%;
+    min-height: 54px;
     background-color: #FFF;
     border: solid 1px #c8c8ce;
     border-radius: 18px;
@@ -140,6 +196,7 @@
     align-items: center;
     gap: 14px;
     box-sizing: border-box;
+    flex-shrink: 0;
 }
 .requestAvatar{
     width: 48px;
@@ -161,16 +218,112 @@
     font-size: 16px;
     font-weight: 400;
 }
-
-
-
-
-
-
-
-
-
-
+.requestGenreList{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+.requestGenreBadge{
+    min-width: 56px;
+    padding: 3px 12px;
+    border-radius: 100px;
+    color: #FFF;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.3;
+}
+.requestSendBtn{
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.requestSendBtn img{
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+/* ミュージックレター部分 */
+.musicLetterBox{
+    position: relative;
+    width: 100%;
+    background-color: #f1f1f1;
+    border-radius: 14px;
+    padding: 12px;
+    box-sizing: border-box;
+}
+.musicLetterList{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 200px;
+    overflow-y: auto;
+    padding: 0 12px 8px 0;
+    scrollbar-width: none;
+}
+.musicLetterList::-webkit-scrollbar{
+    display: none;
+}
+.musicScrollTrack{
+    position: absolute;
+    top: 12px;
+    right: 10px;
+    width: 5px;
+    height: calc(100% - 24px);
+    background-color: transparent;
+}
+.musicScrollThumb{
+    position: absolute;
+    left: 0;
+    width: 5px;
+    background-color: #a5a5a5;
+    border-radius: 100px;
+    transition: top 0.1s linear;
+}
+.musicLetterCard{
+    width: 100%;
+    min-height: 72px;
+    background-color: #fff;
+    border: 1px solid #c8c8c8;
+    border-radius: 10px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+.musicLetterCd{
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+.musicLetterInfo{
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+.musicLetterName{
+    margin: 0;
+    color: #888;
+    font-size: 12px;
+    font-weight: 400;
+}
+.musicLetterMessage{
+    margin: 0;
+    color: #171717;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
 /* ナビバー */
 .btnNav{
     position: fixed;

@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect } from 'react';
+import { useRef, useState, useEffect, useCallback } from 'react';
 import '../css/Home.css';
 import { requestUsers } from '../data/requestUsers';
 
@@ -11,6 +11,7 @@ import diaryIcon from '../assets/diaryIcon.png';
 import homeIcon from '../assets/homeIcon.png';
 import mypageIcon from '../assets/mypageIcon.png';
 import sendIconBlue from '../assets/send_icon_blue.png';
+import cdImage from '../assets/cd.png';
 
 import jpopFront from '../assets/genre/jpopFront.png';
 import jpopBack from '../assets/genre/jpopBack.png';
@@ -52,14 +53,47 @@ const playlistFolders = [
         {id:'indie',name:'INDIE',frontImage:indieFront,backImage:indieBack}
     ];
 
+    //MusicLetterの仮データ
+    const musicLetters = [
+        {
+            id:1,
+            name:'うさぎもち',
+            message:'サビがエモくて好きなやつ！是非聴いて！'
+        },
+        {
+            id:2,
+            name:'haruto',
+            message:'最近ハマった曲'
+        },
+        {
+            id:3,
+            name:'さくら',
+            message:'お気に入りの曲を紹介します'
+        }
+    ];
+
 
 function Home(){
+    //プレイリスト用
     const playlistRef = useRef<HTMLDivElement>(null);
     const [scrollBar, setScrollBar] = useState({
         width: 0,
         left: 0
     });
-    const updateScrollBar = () => {
+    //リクエスト用
+    const requestRef = useRef<HTMLDivElement>(null);
+    const [requestScrollBar,setRequestScrollBar] = useState({
+        height: 0,
+        top: 0
+    })
+    //音楽交換用
+    const musicRef = useRef<HTMLDivElement>(null);
+    const [musicScrollBar, setMusicScrollBar] = useState({
+        height: 0,
+        top: 0
+    });
+
+    const updateScrollBar = useCallback(() => {
         const element = playlistRef.current;
         if (!element) return;
 
@@ -78,30 +112,117 @@ function Home(){
             width: thumbWidth,
             left: left
         });
-    };
-    useEffect(() => {
-        updateScrollBar();
-        window.addEventListener('resize', updateScrollBar);
-        return () => {
-            window.removeEventListener('resize', updateScrollBar);
-        };
+    },[]);
+
+    // Request Letter用の縦スクロールバー
+    const updateRequestScrollBar = useCallback(() => {
+        const element = requestRef.current;
+        if (!element) return;
+
+        const visibleHeight = element.clientHeight;
+        const totalHeight = element.scrollHeight;
+        const maxScroll = totalHeight - visibleHeight;
+
+        if (totalHeight <= 0) return;
+
+        const thumbHeight = Math.max(
+            (visibleHeight / totalHeight) * 100,
+            15
+        );
+
+        const maxTop = 100 - thumbHeight;
+
+        const top = maxScroll > 0
+            ? (element.scrollTop / maxScroll) * maxTop
+            : 0;
+
+        setRequestScrollBar({
+            height: thumbHeight,
+            top: top
+        });
+    },[]);
+
+    // Music Letter用の縦スクロールバー
+    const updateMusicScrollBar = useCallback(() => {
+        const element = musicRef.current;
+        if (!element) return;
+
+        const visibleHeight = element.clientHeight;
+        const totalHeight = element.scrollHeight;
+        const maxScroll = totalHeight - visibleHeight;
+
+        if (totalHeight <= 0) return;
+
+        const thumbHeight = Math.max(
+            (visibleHeight / totalHeight) * 100,
+            15
+        );
+
+        const maxTop = 100 - thumbHeight;
+
+        const top = maxScroll > 0
+            ? (element.scrollTop / maxScroll) * maxTop
+            : 0;
+
+        setMusicScrollBar({
+            height: thumbHeight,
+            top
+        });
     }, []);
 
+useEffect(() => {
+    // 3か所のスクロールバーを初期更新
+    updateScrollBar();
+    updateRequestScrollBar();
+    updateMusicScrollBar();
+
+    // Playlistの画像読み込み後に再計算
+    const element = playlistRef.current;
+    const images = element?.querySelectorAll('img');
+
+    images?.forEach((img) => {
+        img.addEventListener('load', updateScrollBar);
+    });
+
+    // 画面サイズが変わったときに3か所を再計算
+    window.addEventListener('resize', updateScrollBar);
+    window.addEventListener('resize', updateRequestScrollBar);
+    window.addEventListener('resize', updateMusicScrollBar);
+
+    return () => {
+        // 画像読み込みイベントを解除
+        images?.forEach((img) => {
+            img.removeEventListener('load', updateScrollBar);
+        });
+
+        // resizeイベントを解除
+        window.removeEventListener('resize', updateScrollBar);
+        window.removeEventListener('resize', updateRequestScrollBar);
+        window.removeEventListener('resize', updateMusicScrollBar);
+    };
+}, [
+    updateScrollBar,
+    updateRequestScrollBar,
+    updateMusicScrollBar
+]);
 return (
         <>
             <div className='home'>
                 {/* プレイリスト部分 */}
-                <section className='homeSection'>
+                <section className='homeSection playlistSection'>
                     <div className='homeSectionTitle playlistTitle'>
                         <div className='sectionTitleLeft'>
                             <img src={playIcon} alt="再生アイコン" />
-                            <h2>PlayList</h2>
+                            <div className='sectionTitleText'>
+                                <h2>PlayList</h2>
+                                <p>みんなのプレイリスト</p>
+                            </div>
                         </div>
                         <button type='button' className='searchBtn'>
                             <img src={serachIconBlack} alt="検索アイコン" />
                         </button>
                     </div>
-
+                    {/* プレイリストフォルダ */}
                     <div className='playlistList'
                         ref={playlistRef} onScroll={updateScrollBar}>
                         {playlistFolders.map((folder) => (
@@ -111,6 +232,7 @@ return (
                             </div>
                         ))}
                     </div>
+                    {/* スクロールバー */}
                     <div className='playlistScrollTrack'>
                         <div className='playlistScrollThumb'
                             style={{
@@ -121,17 +243,21 @@ return (
                 </section>
 
                 {/* リクエストレター部分 */}
-                <section className='homeSection'>
+                <section className='homeSection requestSection'>
                     <div className='homeSectionTitle'>
                         <div className='titleIconBadge'>
                             <img src={mailIcon} alt="メールアイコン" />
                             <span className='badgeCount'>{requestUsers.length}</span>
                         </div>
-                        <h2>Request Letter</h2>
+                        <div className='sectionTitleText'>
+                            <h2>Request Letter</h2>
+                            <p>リクエスト</p>
+                        </div>
                     </div>
 
                     <div className='requestLetterBox'>
-                        <div className='requestLetterList'>
+                        <div className='requestLetterList'
+                            ref={requestRef} onScroll={updateRequestScrollBar}>
                             {requestUsers.map((user) => (
                                 <div className='requestLetterCard' key={user.id}>
                                     <div className='requestAvatar' />
@@ -151,25 +277,53 @@ return (
                                     <button type='button' className='requestSendBtn'>
                                         <img src={sendIconBlue} alt="送信ボタン" />
                                     </button>
-
                                 </div>
                             ))}
+                        </div>
+                        <div className='requestScrollTrack'>
+                            <div className='requestScrollThumb'
+                                style={{height:`${requestScrollBar.height}%`,
+                                        top:`${requestScrollBar.top}%`}}/>
                         </div>
                     </div>
                 </section>
 
                 {/* ミュージックレター部分 */}
-                <section className='homeSection'>
+                <section className='homeSection musicSection'>
                     <div className='homeSectionTitle'>
                         <img src={earphonesIcon} alt="イヤホンアイコン" />
-                        <h2>Music Letter</h2>
+                        <div className='sectionTitleText'>
+                            <h2>Music Letter</h2>
+                            <p>音楽交換</p>
+                        </div>
+                    </div>
+
+                    <div className='musicLetterBox'>
+                        <div className='musicLetterList'
+                            ref={musicRef} onScroll={updateMusicScrollBar}>
+                            {musicLetters.map((letter) => (
+                                <div className='musicLetterCard' key={letter.id}>
+                                    <img src={cdImage} alt="CD画像" className='musicLetterCd'/>
+                                    <div className='musicLetterInfo'>
+                                        <p className='musicLetterName'>{letter.name}</p>
+                                        <p className='musicLetterMessage'>{letter.message}</p>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                        <div className='musicScrollTrack'>
+                            <div className='musicScrollThumb'
+                                style={{height:`${musicScrollBar.height}%`,
+                                        top:`${musicScrollBar.top}%`}}/>
+                        </div>
+
                     </div>
                 </section>
             </div>
 
             <nav className='btnNav'>
                 <button type='button'><img src={diaryIcon} alt="日記アイコン" /></button>
-                <button type='button'><img src={homeIcon} alt="ホームアイコン" /></button>
+                <button type='button' className='activeNav'><img src={homeIcon} alt="ホームアイコン" /></button>
                 <button type='button'><img src={mypageIcon} alt="マイページアイコン" /></button>
             </nav>
         </>

@@ -18,10 +18,19 @@
     margin-bottom: 16px;
     padding: 0 16px;
 }
+.requestHeaderTitle{
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
 .requestHeader h1{
     font-size: 22px;
     font-weight: 600;
     margin: 0;
+}
+.requestHeader p{
+    font-size: 14px;
+    font-weight: 600;
 }
 .requestSearchBtn{
     width: 20px;
