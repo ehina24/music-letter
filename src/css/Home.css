@@ -2,7 +2,7 @@
 .home{
     width: 100%;
     min-height: 100vh;
-    padding: 30px 20px 120px;
+    padding: 8px 20px 0;
     box-sizing: border-box;
 }
 .homeSection{
@@ -203,7 +203,7 @@
     height: 48px;
     border-radius: 8px;
     border: solid 1px #aaa;
-    background-color: fff;
+    background-color: #fff;
     flex-shrink: 0;
 }
 .requestCardInfo{
@@ -225,7 +225,7 @@
 }
 .requestGenreBadge{
     min-width: 56px;
-    padding: 3px 12px;
+    /* padding: 3px 12px; */
     border-radius: 100px;
     color: #FFF;
     font-size: 12px;
@@ -362,4 +362,7 @@
     height: 24px;
     object-fit: contain;
     display: block;
+}
+.btnNav button.activeNav {
+    background-color: #0071FF;
 }

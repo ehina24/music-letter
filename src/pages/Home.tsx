@@ -8,8 +8,11 @@ import mailIcon from '../assets/mail_icon.png';
 import playIcon from '../assets/play_icon.png';
 import serachIconBlack from '../assets/serach_icon_black.png';
 import diaryIcon from '../assets/diaryIcon.png';
+import diaryIconWhite from '../assets/diaryIcon_white.png';
 import homeIcon from '../assets/homeIcon.png';
+import homeIconWhite from '../assets/homeIcon_white.png';
 import mypageIcon from '../assets/mypageIcon.png';
+import mypageIconWhite from '../assets/mypageIcon_white.png';
 import sendIconBlue from '../assets/send_icon_blue.png';
 import cdImage from '../assets/cd.png';
 
@@ -52,7 +55,7 @@ const playlistFolders = [
         {id:'fork',name:'FORK',frontImage:folkFront,backImage:folkBack},
         {id:'indie',name:'INDIE',frontImage:indieFront,backImage:indieBack}
     ];
-
+    
     //MusicLetterの仮データ
     const musicLetters = [
         {
@@ -71,9 +74,11 @@ const playlistFolders = [
             message:'お気に入りの曲を紹介します'
         }
     ];
+    
+    
+    function Home(){
+    const [activeTab, setActiveTab] = useState('home');
 
-
-function Home(){
     //プレイリスト用
     const playlistRef = useRef<HTMLDivElement>(null);
     const [scrollBar, setScrollBar] = useState({
@@ -218,9 +223,9 @@ return (
                                 <p>みんなのプレイリスト</p>
                             </div>
                         </div>
-                        <button type='button' className='searchBtn'>
+                        {/* <button type='button' className='searchBtn'>
                             <img src={serachIconBlack} alt="検索アイコン" />
-                        </button>
+                        </button> */}
                     </div>
                     {/* プレイリストフォルダ */}
                     <div className='playlistList'
@@ -322,9 +327,21 @@ return (
             </div>
 
             <nav className='btnNav'>
-                <button type='button'><img src={diaryIcon} alt="日記アイコン" /></button>
-                <button type='button' className='activeNav'><img src={homeIcon} alt="ホームアイコン" /></button>
-                <button type='button'><img src={mypageIcon} alt="マイページアイコン" /></button>
+                <button type='button'
+                        className={activeTab === 'diary' ? 'activeNav' : ''}
+                        onClick={() => setActiveTab('diary')}>
+                    <img src={activeTab === 'diary' ? diaryIconWhite : diaryIcon} alt="日記アイコン" />
+                </button>
+                <button type='button'
+                        className={activeTab === 'home' ? 'activeNav' : ''}
+                        onClick={() => setActiveTab('home')}>
+                    <img src={activeTab === 'home' ? homeIconWhite : homeIcon} alt="ホームアイコン" />
+                </button>
+                <button type='button'
+                        className={activeTab === 'mypage' ? 'activeNav' : ''}
+                        onClick={() => setActiveTab('mypage')}>
+                    <img src={activeTab === 'mypage' ? mypageIconWhite : mypageIcon} alt="マイページアイコン" />
+                </button>
             </nav>
         </>
     );}
