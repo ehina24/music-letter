@@ -6,7 +6,7 @@ import { requestUsers } from '../data/requestUsers';
 import earphonesIcon from '../assets/earphones_icon.png';
 import mailIcon from '../assets/mail_icon.png';
 import playIcon from '../assets/play_icon.png';
-import serachIconBlack from '../assets/serach_icon_black.png';
+// import serachIconBlack from '../assets/serach_icon_black.png';
 import diaryIcon from '../assets/diaryIcon.png';
 import diaryIconWhite from '../assets/diaryIcon_white.png';
 import homeIcon from '../assets/homeIcon.png';
