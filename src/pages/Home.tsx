@@ -77,7 +77,6 @@ const playlistFolders = [
     
     
     function Home(){
-    const [activeTab, setActiveTab] = useState('home');
 
     //プレイリスト用
     const playlistRef = useRef<HTMLDivElement>(null);
