@@ -5,8 +5,11 @@ import '../css/MyProfile.css';
 //画像指定
 import myIcon from '../assets/myIcon.png';
 import diaryIcon from '../assets/diaryIcon.png';
+import diaryIconWhite from '../assets/diaryIcon_white.png';
 import homeIcon from '../assets/homeIcon.png';
+import homeIconWhite from '../assets/homeIcon_white.png';
 import mypageIcon from '../assets/mypageIcon.png';
+import mypageIconWhite from '../assets/mypageIcon_white.png';
 import editIcon from '../assets/editIcon.png';
 import charaHeadphone from '../assets/character/chara_headphone.png';
 import charaMike from '../assets/character/chara_mike.png';
@@ -41,6 +44,9 @@ function MyProfile({
         const genreText = selectedGenres.length > 0
             ? selectedGenres.join(' / ')
             : 'J-POP / EDM / INDIE';
+
+    const [activeTab, setActiveTab] = useState('home');
+
     return(
         <div className={`myProfile ${isPreview ? 'previewMode' : ''}`}>
             <div className='myInformation'>
@@ -101,13 +107,23 @@ function MyProfile({
                 </div>
             </div>
 
-            {!isPreview && (
-                <nav className='btnNav'>
-                    <button type='button'><img src={diaryIcon} alt="日記アイコン" /></button>
-                    <button type='button'><img src={homeIcon} alt="ホームアイコン" /></button>
-                    <button type='button'><img src={mypageIcon} alt="マイページアイコン" /></button>
-                </nav>
-            )}
+            <nav className='btnNav'>
+                <button type='button'
+                        className={activeTab === 'diary' ? 'activeNav' : ''}
+                        onClick={() => setActiveTab('diary')}>
+                    <img src={activeTab === 'diary' ? diaryIconWhite : diaryIcon} alt="日記アイコン" />
+                </button>
+                <button type='button'
+                        className={activeTab === 'home' ? 'activeNav' : ''}
+                        onClick={() => setActiveTab('home')}>
+                    <img src={activeTab === 'home' ? homeIconWhite : homeIcon} alt="ホームアイコン" />
+                </button>
+                <button type='button'
+                        className={activeTab === 'mypage' ? 'activeNav' : ''}
+                        onClick={() => setActiveTab('mypage')}>
+                    <img src={activeTab === 'mypage' ? mypageIconWhite : mypageIcon} alt="マイページアイコン" />
+                </button>
+            </nav>
         </div>
     );
 }

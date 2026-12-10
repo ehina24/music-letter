@@ -7,12 +7,12 @@ import earphonesIcon from '../assets/earphones_icon.png';
 import mailIcon from '../assets/mail_icon.png';
 import playIcon from '../assets/play_icon.png';
 // import serachIconBlack from '../assets/serach_icon_black.png';
-import diaryIcon from '../assets/diaryIcon.png';
-import diaryIconWhite from '../assets/diaryIcon_white.png';
-import homeIcon from '../assets/homeIcon.png';
-import homeIconWhite from '../assets/homeIcon_white.png';
-import mypageIcon from '../assets/mypageIcon.png';
-import mypageIconWhite from '../assets/mypageIcon_white.png';
+// import diaryIcon from '../assets/diaryIcon.png';
+// import diaryIconWhite from '../assets/diaryIcon_white.png';
+// import homeIcon from '../assets/homeIcon.png';
+// import homeIconWhite from '../assets/homeIcon_white.png';
+// import mypageIcon from '../assets/mypageIcon.png';
+// import mypageIconWhite from '../assets/mypageIcon_white.png';
 import sendIconBlue from '../assets/send_icon_blue.png';
 import cdImage from '../assets/cd.png';
 
@@ -326,7 +326,7 @@ return (
                 </section>
             </div>
 
-            <nav className='btnNav'>
+            {/* <nav className='btnNav'>
                 <button type='button'
                         className={activeTab === 'diary' ? 'activeNav' : ''}
                         onClick={() => setActiveTab('diary')}>
@@ -342,7 +342,7 @@ return (
                         onClick={() => setActiveTab('mypage')}>
                     <img src={activeTab === 'mypage' ? mypageIconWhite : mypageIcon} alt="マイページアイコン" />
                 </button>
-            </nav>
+            </nav> */}
         </>
     );}
 

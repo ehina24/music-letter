@@ -1,0 +1,95 @@
+/* MusicLetter.css */
+.musicLetter{
+    width: 100%;
+    min-height: 100vh;
+    padding: 30px 20px 0;
+    box-sizing: border-box;
+}
+.musicLetterHeader{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+.musicLetterTitle h1{
+    margin: 0;
+    font-size: 20px;
+    font-weight: 505;
+    line-height: 1.3;
+}
+.musicLetterTitle p{
+    margin: 4px 0 0;
+    font-size: 12px;
+    line-height: 1.4;
+}
+.musicLetterContent{
+    width: 100%;
+    margin-top: 20px;
+}
+.exchangeCard{
+    width: 100%;
+    padding: 16px;
+    box-sizing: border-box;
+    border-radius: 15px;
+    border: 1px solid #e5e5e5;
+    margin-bottom: 15px;
+}
+.exchangeCardMain{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.exchangeAvatar{
+    width: 53px;
+    height: 53px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+.exchangeAvatar img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.exchangeInfo{
+    flex: 1;
+    min-width: 0;
+}
+.exchangeName{
+    margin: 0 0 2px;
+    font-size: 16px;
+    line-height: 1.2;
+}
+.exchangeCount{
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.2;
+}
+.exchangeProgress{
+    width: 100%;
+    height: 6px;
+    margin-top: 8px;
+    background-color: #d9d9d9;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.exchangeProgressBar{
+    width: 20%;
+    height: 100%;
+    background-color: #0071FF;
+    border-radius: 10px;
+}
+.exchangeDiaryBtn{
+    width: 100%;
+    margin-top: 20px;
+    padding: 4px;
+    border: none;
+    border-radius: 30px;
+    background-color: #ff2860;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+}
